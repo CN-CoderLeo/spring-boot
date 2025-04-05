@@ -1,0 +1,24 @@
+plugins {
+    id 'java'
+}
+
+group = 'org.springframework.boot'
+version = '2.7.18-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+	implementation(project(":spring-boot-project:spring-boot"))
+	implementation(project(":spring-boot-project:spring-boot-autoconfigure"))
+//	implementation(project(":spring-boot-project:spring-boot-dependencies"))
+	implementation 'org.springframework:spring-context:5.3.30' // 或你对应的版本
+
+	testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
+
+test {
+    useJUnitPlatform()
+}
